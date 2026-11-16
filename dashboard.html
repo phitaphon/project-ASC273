@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Medical</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-links">
+        <a href="medical.html" class="nav-link">คำนวณค่ารักษา</a>
+        <a href="dashboard.html" class="nav-link active">Dashboard Medical</a>
+        <a href="cardio-dashboard.html" class="nav-link">Dashboard Cardio</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero hero-pbi">
+      <div class="hero-content">
+        <h1>Dashboard Medical Cost Personal Datasets</h1>
+      </div>
+      <a href="medical.html" class="btn btn-outline-light">
+        &larr; คำนวณค่ารักษา
+      </a>
+    </header>
+
+    <section class="insights-grid" style="margin-top: 0; margin-bottom: 1.5rem;">
+      <div class="card insight-card">
+        <span class="insight-tag">จำนวนข้อมูลทั้งหมด</span>
+        <div class="insight-number">1,337 ราย</div>
+        <p class="text-muted">Medical Cost Personal Datasets</p>
+      </div>
+      <div class="card insight-card">
+        <span class="insight-tag">ค่าเฉลี่ยค่ารักษาทั้งหมด</span>
+        <div class="insight-number">$13,279.12</div>
+        <p class="text-muted">ค่ามัธยฐานอยู่ที่ $9,386.16 ต่อปี</p>
+      </div>
+      <div class="card insight-card">
+        <span class="insight-tag">ความแม่นยำของโมเดล</span>
+        <div class="insight-number" style="color: var(--success);">R² = 83.75%</div>
+        <p class="text-muted">Linear Regression with Engineered Features</p>
+      </div>
+    </section>
+
+    <section class="card pbi-section">
+      <div class="pbi-toolbar">
+        <div>
+          <h2>Power BI Medical Cost Personal Datasets</h2>
+        </div>
+        <div class="pbi-input-group">
+          <input 
+            type="url" 
+            id="pbiUrlInput" 
+            class="form-input"
+            value="https://app.powerbi.com/reportEmbed?reportId=461e841a-8cce-4a37-a38e-43ce78126a49&autoAuth=true&ctid=0a43deb9-efb0-4f46-8594-71899230fda6"
+            placeholder="https://app.powerbi.com/reportEmbed?reportId=..." 
+          />
+          <button type="button" id="loadPbiBtn" class="btn btn-warning">show</button>
+        </div>
+      </div>
+
+      <div class="pbi-frame-container">
+        <iframe 
+          id="pbiFrame"
+          title="Power_BI_Regression_Styled"
+          src="https://app.powerbi.com/reportEmbed?reportId=461e841a-8cce-4a37-a38e-43ce78126a49&autoAuth=true&ctid=0a43deb9-efb0-4f46-8594-71899230fda6" 
+          frameborder="0" 
+          allowFullScreen="true"
+        ></iframe>
+        <div class="pbi-placeholder" id="pbiPlaceholder" style="display: none;">
+          <div class="pbi-icon">📊</div>
+          <h3>ยังไม่ได้เชื่อมต่อลิงก์ Power BI</h3>
+          <p>คัดลอกลิงก์ <strong>Embed URL</strong> จาก Power BI Service มาวางในช่องด้านบน แล้วกด <strong>"show"</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reference-card">
+      <h3>แหล่งข้อมูลอ้างอิง</h3>
+      <p class="text-muted">อ้างอิง : PAVAN KUMAR D 'Medical Cost Personal Datasets' (kaggle)
+        <a href="https://www.kaggle.com/code/mragpavank/medical-cost-personal-datasets/input" target="_blank" rel="noopener">https://www.kaggle.com/code/mragpavank/medical-cost-personal-datasets/input</a>
+        สืบค้นเมื่อ 1 ตุลาคม 2569</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>พัฒนาโดย 0 to her0 | <a href="medical.html">คำนวณค่ารักษา</a> • <a href="cardio-dashboard.html">Dashboard Cardio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Cardio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-links">
+        <a href="medical.html" class="nav-link">คำนวณค่ารักษา</a>
+        <a href="dashboard.html" class="nav-link">Dashboard Medical</a>
+        <a href="cardio-dashboard.html" class="nav-link active">Dashboard Cardio</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero hero-cardio">
+      <div class="hero-content">
+        <h1>Cardiovascular Disease Dashboard</h1>
+      </div>
+      <a href="medical.html" class="btn btn-outline-light">
+        &larr; คำนวณค่ารักษา
+      </a>
+    </header>
+
+    <!-- การ์ดสถิติสำคัญจากข้อมูลจริง -->
+    <section class="insights-grid" style="margin-top: 0; margin-bottom: 1.5rem;">
+      <div class="card insight-card">
+        <span class="insight-tag">จำนวนข้อมูล</span>
+        <div class="insight-number">68,521 ราย</div>
+        <p class="text-muted">Cardiovascular Disease Dataset</p>
+      </div>
+      <div class="card insight-card">
+        <span class="insight-tag">สัดส่วนผู้ป่วยโรคหัวใจ</span>
+        <div class="insight-number text-danger">49.48%</div>
+        <p class="text-muted">และผู้ไม่เป็นโรคหัวใจ 50.52%</p>
+      </div>
+      <div class="card insight-card">
+        <span class="insight-tag">โมเดลที่ดีที่สุด</span>
+        <div class="insight-number" style="color: var(--success);">ANN</div>
+        <p class="text-muted">Test AUC = 0.7998 | CV AUC = 0.7986 | Acc = 73.51%</p>
+      </div>
+    </section>
+
+    <!-- ส่วนฝัง Power BI Dashboard ของโปรเจกต์โรคหัวใจ -->
+    <section class="card pbi-section" style="margin-bottom: 1.5rem;">
+      <div class="pbi-toolbar">
+        <div>
+          <h2>Power BI Cardiovascular Dataset</h2>
+        </div>
+        <div class="pbi-input-group">
+          <input 
+            type="url" 
+            id="cardioPbiUrlInput" 
+            class="form-input"
+            value="https://app.powerbi.com/reportEmbed?reportId=58bc5472-9d1f-4346-a344-d38ee9bb3d35&autoAuth=true&ctid=0a43deb9-efb0-4f46-8594-71899230fda6"
+            placeholder="https://app.powerbi.com/reportEmbed?reportId=..." 
+          />
+          <button type="button" id="cardioLoadPbiBtn" class="btn btn-warning">show</button>
+        </div>
+      </div>
+
+      <div class="pbi-frame-container">
+        <iframe 
+          id="cardioPbiFrame"
+          title="Power_BI_Classification_Styled"
+          src="https://app.powerbi.com/reportEmbed?reportId=58bc5472-9d1f-4346-a344-d38ee9bb3d35&autoAuth=true&ctid=0a43deb9-efb0-4f46-8594-71899230fda6" 
+          frameborder="0" 
+          allowFullScreen="true"
+        ></iframe>
+        <div class="pbi-placeholder" id="cardioPbiPlaceholder" style="display: none;">
+          <div class="pbi-icon">📊</div>
+          <h3>ยังไม่ได้เชื่อมต่อลิงก์ Power BI</h3>
+          <p>คัดลอกลิงก์ <strong>Embed URL</strong> จาก Power BI Service มาวางในช่องด้านบน แล้วกด <strong>"show"</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card reference-card">
+      <h3>แหล่งข้อมูลอ้างอิง</h3>
+      <p class="text-muted">อ้างอิง : Svetlana Ulianova 'Cardiovascular Disease dataset' (kaggle)
+        <a href="https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset" target="_blank" rel="noopener">https://www.kaggle.com/datasets/sulianova/cardiovascular-disease-dataset</a>
+        สืบค้นเมื่อ 10 พฤศจิกายน 2569</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>พัฒนาโดย 0 to her0 | <a href="medical.html">คำนวณค่ารักษา</a> • <a href="dashboard.html">Dashboard Medical</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

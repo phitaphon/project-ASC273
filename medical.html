@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คำนวณค่ารักษาทางการแพทย์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-links">
+        <a href="medical.html" class="nav-link active">คำนวณค่ารักษา</a>
+        <a href="dashboard.html" class="nav-link">Dashboard Medical</a>
+        <a href="cardio-dashboard.html" class="nav-link">Dashboard Cardio</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-content">
+        <h1>ระบบทำนายค่ารักษาทางการแพทย์</h1>
+        <p>โดยโมเดลนี้คำนวณจาก <strong>Linear Regression with Engineered Features</strong></p>
+      </div>
+      <a href="dashboard.html" class="btn btn-outline-light">
+        Dashboard Medical &rarr;
+      </a>
+    </header>
+
+    <div class="main-grid">
+      <!-- Left Column: Input Form -->
+      <section class="card input-card">
+        <div class="card-header">
+          <h2>กรอกข้อมูลของผู้เอาประกันภัย</h2>
+          <button type="button" id="resetBtn" class="btn-text">รีเซ็ตค่าเริ่มต้น</button>
+        </div>
+        <form id="predictorForm">
+          <!-- อายุ -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="ageRange">อายุ (ปี)</label>
+            </div>
+            <input type="number" id="ageRange" class="form-input" min="18" max="64" placeholder="กรอกอายุ (18 - 64 ปี)" />
+          </div>
+
+          <!-- เพศ -->
+          <div class="form-group">
+            <label>เพศ</label>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="sex" value="female" />
+                <span>หญิง (Female)</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="sex" value="male" />
+                <span>ชาย (Male)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- BMI & Helper -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="bmiInput">ดัชนีมวลกาย (BMI)</label>
+              <div style="display: flex; align-items: center; gap: 0.4rem;">
+                <input 
+                  type="number" 
+                  id="bmiInput" 
+                  min="15.0" 
+                  max="53.5" 
+                  step="0.1" 
+                  placeholder="--.-"
+                  style="width: 85px; padding: 0.25rem 0.45rem; border: 1px solid #cbd5e1; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 600; text-align: center; color: var(--primary);"
+                />
+                <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">kg/m²</span>
+              </div>
+            </div>
+
+            <!-- BMI Quick Calculator -->
+            <details class="bmi-helper" id="bmiHelperDetails">
+              <summary>คำนวณ BMI จากน้ำหนักและส่วนสูง</summary>
+              <div class="helper-inputs">
+                <div>
+                  <label for="weightInput">น้ำหนัก (กก.)</label>
+                  <input type="number" id="weightInput" placeholder="เช่น 70" min="30" max="200" />
+                </div>
+                <div>
+                  <label for="heightInput">ส่วนสูง (ซม.)</label>
+                  <input type="number" id="heightInput" placeholder="เช่น 170" min="120" max="220" />
+                </div>
+                <button type="button" id="calcBmiBtn" class="btn btn-secondary">นำไปใช้</button>
+              </div>
+            </details>
+          </div>
+
+          <!-- Children -->
+          <div class="form-group">
+            <div class="label-row">
+              <label for="childrenSelect">จำนวนบุตรในความดูแล</label>
+              <span class="value-badge"><span id="childrenVal">-</span> คน</span>
+            </div>
+            <select id="childrenSelect" class="form-select">
+              <option value="" selected disabled>-- เลือกจำนวนบุตร --</option>
+              <option value="0">0 คน</option>
+              <option value="1">1 คน</option>
+              <option value="2">2 คน</option>
+              <option value="3">3 คน</option>
+              <option value="4">4 คน</option>
+              <option value="5">5 คน</option>
+            </select>
+          </div>
+
+          <!-- Smoker -->
+          <div class="form-group">
+            <label>สถานะการสูบบุหรี่</label>
+            <div class="radio-group">
+              <label class="radio-card smoker-no">
+                <input type="radio" name="smoker" value="no" />
+                <span>ไม่สูบบุหรี่</span>
+              </label>
+              <label class="radio-card smoker-yes">
+                <input type="radio" name="smoker" value="yes" />
+                <span>สูบบุหรี่</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Region -->
+          <div class="form-group">
+            <label for="regionSelect">ภูมิภาคที่อยู่อาศัย</label>
+            <select id="regionSelect" class="form-select">
+              <option value="" selected disabled>-- เลือกภูมิภาค --</option>
+              <option value="northeast">Northeast</option>
+              <option value="northwest">Northwest</option>
+              <option value="southeast">Southeast</option>
+              <option value="southwest">Southwest</option>
+            </select>
+          </div>
+
+          <!-- Exchange Rate -->
+          <div class="form-group exchange-box">
+            <label for="thbRate">อัตราแลกเปลี่ยน (1 USD = THB)</label>
+            <input type="number" id="thbRate" value="34.50" step="0.1" min="1" />
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Prediction Output -->
+      <section class="results-column">
+        <div class="card result-hero-card">
+          <div class="result-top">
+            <div>
+              <span class="result-label">ค่ารักษาพยาบาลที่ทำนายได้ต่อปี</span>
+              <div class="result-usd" id="predUsd">$0.00</div>
+              <div class="result-thb" id="predThb">≈ ฿0.00 บาท / ปี</div>
+            </div>
+            <div class="monthly-box">
+              <span>เฉลี่ยต่อเดือน</span>
+              <strong id="predMonthly">$0.00</strong>
+              <small id="predMonthlyThb">฿0 / เดือน</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>พัฒนาโดย 0 to her0 | <a href="dashboard.html">Dashboard Medical</a> • <a href="cardio-dashboard.html">Dashboard Cardio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
