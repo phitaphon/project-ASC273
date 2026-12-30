@@ -1,6 +1,3 @@
-// ============================================================================
-// PART 1: หน้า 1 (medical.html) - โมเดลทำนายค่ารักษาพยาบาล (Linear Regression)
-// ============================================================================
 const MODEL_COEFS = {
   intercept: 505.849856549421,
   age: -61.40603534088556,
@@ -81,7 +78,6 @@ function initPredictorPage() {
     if (childrenSelect) childrenSelect.value = "";
     document.querySelectorAll('input[name="smoker"]').forEach(el => { el.checked = false; });
     if (regionSelect) regionSelect.value = "";
-    // หมายเหตุ: คงค่า thbRateInput (อัตราแลกเปลี่ยน) ไว้คงเดิม ไม่รีเซ็ต
     updateUI();
   }
 
@@ -193,14 +189,9 @@ function initPredictorPage() {
   if (resetBtn) {
     resetBtn.addEventListener("click", resetToEmptyState);
   }
-
-  // เริ่มต้นหน้าเว็บโดยให้ทุกช่องยังไม่ถูกเลือก แต่คงค่าอัตราแลกเปลี่ยนไว้
   resetToEmptyState();
 }
 
-// ============================================================================
-// ตัวช่วยเชื่อมต่อ Power BI Embed (ใช้ร่วมกันทั้งหน้าแดชบอร์ดค่ารักษาและ Cardio)
-// ============================================================================
 function setupPowerBIEmbed({ inputId, loadBtnId, frameId, placeholderId, defaultUrl = "" }) {
   const loadBtn = document.getElementById(loadBtnId);
   if (!loadBtn) return;
@@ -238,10 +229,6 @@ function setupPowerBIEmbed({ inputId, loadBtnId, frameId, placeholderId, default
     }
   });
 }
-
-// ============================================================================
-// PART 2 & 3: หน้า Dashboard (dashboard.html & cardio-dashboard.html)
-// ============================================================================
 function initMedicalDashboardPage() {
   setupPowerBIEmbed({
     inputId: "pbiUrlInput",
@@ -261,10 +248,6 @@ function initCardioDashboardPage() {
     defaultUrl: DEFAULT_CARDIO_PBI_URL
   });
 }
-
-// ============================================================================
-// PART 4: ระบบนำทาง (Navigation / Active Menu) และเริ่มต้นทำงานทั้ง 3 หน้า
-// ============================================================================
 function initNavigation() {
   const currentPath = window.location.pathname.split("/").pop() || "medical.html";
   document.querySelectorAll(".nav-link").forEach(link => {
